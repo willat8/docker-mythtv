@@ -20,13 +20,18 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${packages} \
  && rm -f /var/lib/dpkg/info/libxml-sax-perl.prerm \
  && dpkg-query -Wf '${Package}\n' \
-      'iso-codes' 'systemd-sysv' 'libsystemd-shared' 'python3-systemd' \
+      'iso-codes' 'libsystemd-shared' 'python3-systemd' 'systemd' 'systemd-sysv' \
       '*cron*' 'dbus-daemon' 'dbus-system-bus-common' 'dbus-session-bus-common' 'dbus-user-session' \
       'zenity*' 'xterm*' 'ubuntu-mono*' '*dconf*' \
       '*icon-theme*' 'gtk-update-icon-cache*' \
       'fonts-dejavu*' 'fonts-droid-fallback' 'fonts-liberation' 'fonts-texgyre' 'fonts-tlwg-purisa*' 'fonts-freefont-ttf' \
-      'xbitmaps*' 'usbutils*' \
-      'libgtk-4-*' 'libadwaita-*' 'glycin-loaders*' 'xkb-data*' 'e2fsprogs*' \
+      'xbitmaps*' 'usbutils*' 'libwacom*' 'pci.ids' 'pciutils' 'pwgen' \
+      'libgtk-4-*' 'libadwaita-*' 'glycin-*' 'libglycin-*' 'libc-gconv-modules-extra*' 'xkb-data*' 'e2fsprogs*' \
+      'libllvm*' 'libz3-*' 'mesa-libgallium*' '*mysql-client*' \
+      'shared-mime-info' 'libqt5webengine-data' \
+      'libaom*' 'libheif*' 'libjxl*' \
+      'libcups2*' 'libcolord2*' 'libthai*' 'libvulkan1' \
+      'libinput*' 'x11-common' 'libxaw7' 'libxmu6' 'libxpm4' 'libxt6*' \
       '*gstreamer*' 'librsvg2-*' \
       'lib*-perl' 'perl-modules-*' 'libperl*' \
     2>/dev/null | xargs -r dpkg -P --force-depends --force-remove-protected \
