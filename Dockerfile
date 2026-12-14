@@ -20,8 +20,8 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${packages} \
  && rm -f /var/lib/dpkg/info/libxml-sax-perl.prerm \
  && dpkg-query -Wf '${Package}\n' \
-      'mythtv-transcode-utils' 'libmyth-python' \
-      'openssl-provider-legacy' \
+      'locales' 'mythtv-transcode-utils' 'libmyth-python' \
+      'libjs-jquery' 'openssl-provider-legacy' \
       'python3-requests-cache' 'python3-url-normalize' 'python3-platformdirs' \
       'iso-codes' 'libsystemd-shared' 'python3-systemd' 'systemd' 'systemd-sysv' \
       '*cron*' 'dbus-daemon' 'dbus-system-bus-common' 'dbus-session-bus-common' 'dbus-user-session' \
@@ -31,7 +31,7 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
       'xbitmaps*' 'usbutils*' 'libwacom*' 'pci.ids' 'pciutils' 'pwgen' \
       'libgtk-4-*' 'libadwaita-*' 'glycin-*' 'libglycin-*' 'libc-gconv-modules-extra*' 'xkb-data*' 'e2fsprogs*' \
       'libllvm*' 'libz3-*' 'mesa-libgallium*' '*mysql-client*' \
-      'shared-mime-info' 'libqt5webengine-data' \
+      'libqt5webengine-data' \
       'libaom*' 'libheif*' 'libjxl*' \
       'libcups2*' 'libcolord2*' 'libthai*' 'libvulkan1' \
       'libinput*' 'x11-common' 'libxaw7' 'libxmu6' 'libxpm4' 'libxt6*' \
