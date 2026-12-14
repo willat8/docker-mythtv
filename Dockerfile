@@ -20,8 +20,8 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${packages} \
  && rm -f /var/lib/dpkg/info/libxml-sax-perl.prerm \
  && dpkg-query -Wf '${Package}\n' \
-      'locales' 'mythtv-transcode-utils' 'libmyth-python' \
-      'libjs-jquery' 'openssl-provider-legacy' \
+      'mythtv-transcode-utils' 'libmyth-python' \
+      'openssl-provider-legacy' \
       'python3-requests-cache' 'python3-url-normalize' 'python3-platformdirs' \
       'iso-codes' 'libsystemd-shared' 'python3-systemd' 'systemd' 'systemd-sysv' \
       '*cron*' 'dbus-daemon' 'dbus-system-bus-common' 'dbus-session-bus-common' 'dbus-user-session' \
