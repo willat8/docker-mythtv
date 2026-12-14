@@ -43,5 +43,8 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
  && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'locale.alias' -exec rm -rf {} + \
  && ln -sfv /usr/share/zoneinfo/Australia/Sydney /etc/localtime
 
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
 ENTRYPOINT ["mythbackend", "--noupnp"]
 
