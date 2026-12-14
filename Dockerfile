@@ -1,5 +1,5 @@
 ARG dist=resolute
-ARG packages="locales iputils-ping mythtv-backend libhdhomerun5 libmyth-python tzdata"
+ARG packages="iputils-ping mythtv-backend libhdhomerun5 tzdata"
 
 FROM ubuntu:${dist} AS packagecache
 
@@ -20,6 +20,9 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${packages} \
  && rm -f /var/lib/dpkg/info/libxml-sax-perl.prerm \
  && dpkg-query -Wf '${Package}\n' \
+      'locales' 'mythtv-transcode-utils' 'libmyth-python' \
+      'libjs-jquery' 'openssl-provider-legacy' \
+      'python3-requests-cache' 'python3-url-normalize' 'python3-platformdirs' \
       'iso-codes' 'libsystemd-shared' 'python3-systemd' 'systemd' 'systemd-sysv' \
       '*cron*' 'dbus-daemon' 'dbus-system-bus-common' 'dbus-session-bus-common' 'dbus-user-session' \
       'zenity*' 'xterm*' 'ubuntu-mono*' '*dconf*' \
@@ -35,13 +38,10 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
       '*gstreamer*' 'librsvg2-*' \
       'lib*-perl' 'perl-modules-*' 'libperl*' \
     2>/dev/null | xargs -r dpkg -P --force-depends --force-remove-protected \
- && rm -rf /usr/share/mythtv/themes /usr/share/mythtv/fonts /usr/share/doc/* /usr/share/man/*
-
-RUN locale-gen "en_AU.UTF-8" \
+ && rm -rf /usr/share/mythtv/themes /usr/share/mythtv/fonts /usr/share/doc/* /usr/share/man/* \
+           /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/* \
+ && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'locale.alias' -exec rm -rf {} + \
  && ln -sfv /usr/share/zoneinfo/Australia/Sydney /etc/localtime
-
-ENV LC_ALL=en_AU.UTF-8 \
-    LANG=en_AU.UTF-8
 
 ENTRYPOINT ["mythbackend", "--noupnp"]
 
