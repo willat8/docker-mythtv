@@ -20,6 +20,7 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${packages} \
  && rm -f /var/lib/dpkg/info/libxml-sax-perl.prerm \
  && dpkg-query -Wf '${Package}\n' \
+      'apt' 'libapt-pkg*' \
       'locales' 'mythtv-transcode-utils' \
       'libjs-jquery' 'openssl-provider-legacy' \
       'iso-codes' 'libsystemd-shared' 'python3-systemd' 'systemd' 'systemd-sysv' \
@@ -37,8 +38,15 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
       '*gstreamer*' 'librsvg2-*' \
       'lib*-perl' 'perl-modules-*' 'libperl*' \
     2>/dev/null | xargs -r dpkg -P --force-depends --force-remove-protected \
+ && rm -f /usr/share/zoneinfo/posixrules \
+ && cp /usr/share/zoneinfo/Australia/Sydney /usr/share/zoneinfo/posixrules \
+ && find /usr/share/zoneinfo -mindepth 1 -maxdepth 1 ! -name 'Australia' ! -name 'Etc' ! -name 'GMT' ! -name 'UTC' ! -name 'posixrules' -exec rm -rf {} + \
+ && find /usr/share/zoneinfo/Etc -type f ! -name 'GMT*' ! -name 'UTC*' -delete \
+ && find /usr/share/mythtv/i18n /usr/share/mythtv/locales -type f ! -iname '*en*' -delete 2>/dev/null || true \
+ && find /usr/share/perl5 /usr/lib -name '*.pod' -delete 2>/dev/null || true \
  && rm -rf /usr/share/mythtv/themes /usr/share/mythtv/fonts /usr/share/doc/* /usr/share/man/* \
-           /var/lib/apt/lists/* /var/cache/apt/archives/* /tmp/* /var/tmp/* \
+           /var/lib/apt/lists/* /var/cache/apt/archives/* /var/lib/dpkg/info/*.md5sums \
+           /var/log/* /tmp/* /var/tmp/* \
  && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'locale.alias' -exec rm -rf {} + \
  && ln -sfv /usr/share/zoneinfo/Australia/Sydney /etc/localtime
 
