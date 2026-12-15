@@ -44,8 +44,13 @@ RUN --mount=from=packagecache,src=/var/lib/apt,dst=/var/lib/apt,rw \
  && find /usr/share/zoneinfo/Etc -type f ! -name 'GMT*' ! -name 'UTC*' -delete \
  && find /usr/share/mythtv/i18n /usr/share/mythtv/locales -type f ! -iname '*en*' -delete 2>/dev/null || true \
  && find /usr/share/perl5 /usr/lib -name '*.pod' -delete 2>/dev/null || true \
- && rm -rf /usr/share/mythtv/themes /usr/share/mythtv/fonts /usr/share/doc/* /usr/share/man/* \
-           /var/lib/apt/lists/* /var/cache/apt/archives/* /var/lib/dpkg/info/*.md5sums \
+ && find /usr/lib -name '*.a' -delete 2>/dev/null || true \
+ && rm -rf /usr/share/mythtv/themes /usr/share/mythtv/fonts \
+           /usr/share/mythtv/mythconverg_*.pl /usr/share/mythtv/internetcontent /usr/share/mythtv/hardwareprofile \
+           /usr/include/* /usr/lib/*/pkgconfig /usr/share/pkgconfig \
+           /usr/share/doc/* /usr/share/man/* \
+           /var/lib/apt/lists/* /var/cache/apt/archives/* /var/lib/dpkg/info/* \
+           /var/lib/dpkg/*-old /var/cache/debconf/*-old \
            /var/log/* /tmp/* /var/tmp/* \
  && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'locale.alias' -exec rm -rf {} + \
  && ln -sfv /usr/share/zoneinfo/Australia/Sydney /etc/localtime
